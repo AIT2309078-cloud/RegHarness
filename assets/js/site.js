@@ -3,9 +3,15 @@
 const ui = name => document.querySelector('[data-ui="' + name + '"]');
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const media_overrides = {
-  "real_ketchup_basket_L1_x6.mp4": { file: "real_ketchup_basket_fullview_x4.mp4", speed: "4×" },
-  "real_creamcheese_bowl_L3_x6.mp4": { file: "real_creamcheese_bowl_fullview_x4.mp4", speed: "4×" },
-  "real_cube_swap_E3_x10.mp4": { file: "real_cube_swap_fullview_x8.mp4", speed: "8×" }
+  "real_ketchup_basket_L1_x6.mp4": { file: "real_ketchup_basket_fullview_sdr_x4.mp4", speed: "4×", width: 720, height: 960 },
+  "real_creamcheese_bowl_L3_x6.mp4": { file: "real_creamcheese_bowl_fullview_sdr_x4.mp4", speed: "4×", width: 720, height: 960 },
+  "real_cube_swap_E3_x10.mp4": { file: "real_cube_swap_fullview_sdr_x8.mp4", speed: "8×", width: 720, height: 960 }
+};
+
+const molmoSizes = {
+  "molmo_close_dresser.mp4": {width: 624, height: 352},
+  "molmo_pick_bell.mp4": {width: 624, height: 352},
+  "molmo_spanner_bowl.mp4": {width: 624, height: 352}
 };
 
 function el(tag, className, text) {
@@ -60,22 +66,22 @@ motion.addEventListener("change", () => {
   for (const video of document.querySelectorAll("video")) {
     video.controls = motion.matches;
     if (motion.matches) video.pause();
-    else syncVideo(video);
+    else if (video.loop) syncVideo(video);
   }
 });
 
-function videoFor(file, description) {
+function videoFor(file, description, paired = false) {
   const video = el("video");
   video.muted = true;
   video.defaultMuted = true;
-  video.loop = true;
+  video.loop = !paired;
   video.playsInline = true;
   video.preload = "metadata";
   video.controls = motion.matches;
   video.poster = "assets/media/" + file.replace(/\.mp4$/, ".jpg");
   video.src = "assets/media/" + file;
   video.setAttribute("aria-label", description);
-  videoObserver.observe(video);
+  if (!paired) videoObserver.observe(video);
   return video;
 }
 
@@ -106,15 +112,71 @@ function cell(number, code, legend) {
   return node;
 }
 
+function syncComparison(videos, badges) {
+  let visible = false;
+  function update() {
+    badges.forEach((badge, i) => { badge.hidden = !motion.matches && !videos[i].ended; });
+    if (motion.matches || !visible || document.hidden) {
+      videos.forEach(video => video.pause());
+      return;
+    }
+    if (videos.every(video => video.ended)) {
+      videos.forEach(video => { video.currentTime = 0; });
+      badges.forEach(badge => { badge.hidden = true; });
+    }
+    if (videos.some(video => !video.ended && video.readyState < 3)) {
+      videos.forEach(video => video.pause());
+      return;
+    }
+    for (const video of videos) {
+      if (!video.ended && video.paused) video.play().catch(error => {
+        if (error.name === "NotAllowedError") video.controls = true;
+      });
+    }
+  }
+  for (const video of videos) {
+    for (const event of ["canplay", "waiting", "ended"]) video.addEventListener(event, update);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(ui("hero"));
+  motion.addEventListener("change", update);
+  document.addEventListener("visibilitychange", update);
+  update();
+}
+
 function showHero(data) {
+  for (const item of data.hero_reel) {
+    const panel = el("figure", "reel-panel");
+    const video = videoFor(item.file, item.task + " · " + item.caption);
+    const size = molmoSizes[item.file] || Object.values(media_overrides).find(clip => clip.file === item.file);
+    if (size) panel.style.setProperty("--clip-ratio", size.width / size.height);
+    video.addEventListener("loadedmetadata", () => {
+      panel.style.setProperty("--clip-ratio", video.videoWidth / video.videoHeight);
+    });
+    const caption = el("figcaption");
+    caption.append(el("strong", "", item.label), el("span", "", item.task), el("small", "", item.caption));
+    panel.append(video, caption);
+    ui("reel").append(panel);
+  }
   const trial = data.hero_trial;
+  const videos = [];
+  const badges = [];
   for (const [key, system] of [["rats", "RATs"], ["regharness", "RegHarness"]]) {
     const clip = el("div", "hero-clip");
+    const frame = el("div", "compare-frame");
+    const badge = el("span", "end-badge", trial[key].caption);
+    const video = videoFor(trial[key].file, system + " · " + trial.task + " · " + trial[key].caption, true);
+    frame.append(video, badge);
     const caption = el("div", "hero-caption");
     caption.append(el("strong", "", system), el("span", "", trial[key].caption));
-    clip.append(videoFor("hero_ss2_" + key + ".mp4", system + " · " + trial.task + " · " + trial[key].caption), caption);
+    clip.append(frame, caption);
     ui("hero").append(clip);
+    videos.push(video);
+    badges.push(badge);
   }
+  syncComparison(videos, badges);
   for (const entry of trial.regharness.ledger) {
     ui("ledger").append(cell(entry.slice(0, -1), entry.slice(-1), data.walkthrough.cell_legend));
   }
@@ -279,13 +341,17 @@ function realClip(item, gallery) {
   }
   label(change ? item.caption.replace(/\d+×/, change.speed) : item.caption);
   const video = videoFor(change ? change.file : item.file, item.task + " · " + speed.textContent);
+  if (gallery) {
+    const size = molmoSizes[item.file];
+    video.style.aspectRatio = size ? "auto " + size.width + " / " + size.height : "auto 16 / 9";
+  }
   if (change) {
-    video.classList.add("full-view");
+    video.style.aspectRatio = change.width + " / " + change.height;
     video.addEventListener("error", () => {
       // Both views are H.264. Keep the full-view poster on a browser without that decoder.
       if (!video.canPlayType('video/mp4; codecs="avc1.640028"')) return;
       label(item.caption);
-      video.classList.remove("full-view");
+      video.style.removeProperty("aspect-ratio");
       video.setAttribute("aria-label", item.task + " · " + speed.textContent);
       video.poster = "assets/media/" + item.file.replace(/\.mp4$/, ".jpg");
       video.src = "assets/media/" + item.file;
