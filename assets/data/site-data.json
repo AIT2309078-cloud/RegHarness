@@ -1,0 +1,561 @@
+{
+  "paper": {
+    "title": "RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills",
+    "arxiv_id": "2611.33739",
+    "arxiv_url": "https://arxiv.org/abs/2611.33739",
+    "status_line": "arXiv preprint · 2026",
+    "authors": [
+      {
+        "name": "Shengming Liu",
+        "aff": [
+          1
+        ],
+        "marks": [
+          "*"
+        ]
+      },
+      {
+        "name": "Yunyi Gao",
+        "aff": [
+          1
+        ],
+        "marks": [
+          "*"
+        ]
+      },
+      {
+        "name": "Xinyi Wang",
+        "aff": [
+          1
+        ],
+        "marks": [
+          "*"
+        ]
+      },
+      {
+        "name": "Jianyong Sun",
+        "aff": [
+          2
+        ],
+        "marks": []
+      },
+      {
+        "name": "Shuai Wang",
+        "aff": [
+          1
+        ],
+        "marks": []
+      },
+      {
+        "name": "Yi Deng",
+        "aff": [
+          1
+        ],
+        "marks": []
+      },
+      {
+        "name": "Li Chenye",
+        "aff": [
+          1
+        ],
+        "marks": []
+      },
+      {
+        "name": "Mingcai Zhou",
+        "aff": [
+          3
+        ],
+        "marks": [
+          "†"
+        ]
+      },
+      {
+        "name": "Sim Kuan Goh",
+        "aff": [
+          1
+        ],
+        "marks": [
+          "†"
+        ]
+      }
+    ],
+    "affiliations": {
+      "1": "Xiamen University Malaysia",
+      "2": "Beijing Zhongke Huiling Robot Technology",
+      "3": "Institute of Automation, CAS"
+    },
+    "marks": {
+      "*": "equal contribution",
+      "†": "corresponding"
+    }
+  },
+  "headline": [
+    {
+      "value": "87.8%",
+      "label": "LIBERO-PRO",
+      "detail": "158/180 paired trials · RATs 71/180"
+    },
+    {
+      "value": "86.7%",
+      "label": "Five initial states",
+      "detail": "260/300 LIBERO-PRO trials"
+    },
+    {
+      "value": "72.0%",
+      "label": "MolmoSpaces",
+      "detail": "144/200 trials"
+    },
+    {
+      "value": "28/45",
+      "label": "Real robot",
+      "detail": "Kinova Gen3 · RATs 21/45"
+    }
+  ],
+  "motivation": [
+    {
+      "value": "692",
+      "title": "retries, every one a whole program",
+      "detail": "When RATs retries, a step that already passed can change and has to pass again."
+    },
+    {
+      "value": "86%",
+      "title": "change code outside the failed step",
+      "detail": "493 of 574 retries after a diagnosed failure."
+    },
+    {
+      "value": "117",
+      "title": "failures with no failed step flagged",
+      "detail": "Of 670 failed executions on the 180 paired trials."
+    }
+  ],
+  "method_facts": {
+    "plans_per_trial": 4,
+    "tries_per_step": 4,
+    "skill_library_entries": {
+      "before": 59,
+      "after": 71
+    },
+    "registered_changes": 194
+  },
+  "ablation_2x2": {
+    "denominator": 180,
+    "cells": [
+      {
+        "id": "rats",
+        "name": "RATs",
+        "skills": "released",
+        "loop": "RATs loop",
+        "solved": 71,
+        "pct": "39.4%",
+        "text": "The published RATs loop with its released skills, run with the same low-cost model in every role."
+      },
+      {
+        "id": "harness",
+        "name": "+ Harness",
+        "skills": "released",
+        "loop": "run-time governance",
+        "solved": 105,
+        "pct": "58.3%",
+        "text": "Run-time governance alone. Replacing the RATs loop adds 34 solved trials with the released skills."
+      },
+      {
+        "id": "rats_refined",
+        "name": "RATs + refined skills",
+        "skills": "refined",
+        "loop": "RATs loop",
+        "solved": 135,
+        "pct": "75.0%",
+        "text": "Between-run refinement alone. The refined skills add 64 solved trials under the RATs loop."
+      },
+      {
+        "id": "regharness",
+        "name": "RegHarness",
+        "skills": "refined",
+        "loop": "run-time governance",
+        "solved": 158,
+        "pct": "87.8%",
+        "text": "Both levels together solve 158 of 180 trials, and keep all but 3 of the 71 that RATs solves."
+      }
+    ],
+    "reference_bar": {
+      "name": "RATs + stepwise replay",
+      "solved": 46,
+      "pct": "25.6%"
+    }
+  },
+  "result_facts": [
+    {
+      "value": "68 of 71",
+      "detail": "trials that RATs solves are kept by RegHarness."
+    },
+    {
+      "value": "104 of 120",
+      "detail": "on the test states 1 and 2, where RATs solves 49."
+    },
+    {
+      "value": "US$0.37",
+      "detail": "estimated model cost per success, against US$0.57 for RATs."
+    }
+  ],
+  "table1": {
+    "caption": "Successes out of 30 per cell, out of 50 in the last row. One run per task and initial state.",
+    "columns": [
+      "Object · Pos",
+      "Object · Task",
+      "Goal · Pos",
+      "Goal · Task",
+      "Spatial · Pos",
+      "Spatial · Task",
+      "All"
+    ],
+    "rows": [
+      {
+        "system": "RATs",
+        "cells": [
+          18,
+          12,
+          12,
+          12,
+          9,
+          8
+        ],
+        "all": "71/180 · 39.4%"
+      },
+      {
+        "system": "RATs + stepwise replay",
+        "cells": [
+          11,
+          15,
+          7,
+          8,
+          1,
+          4
+        ],
+        "all": "46/180 · 25.6%"
+      },
+      {
+        "system": "RATs + refined skills",
+        "cells": [
+          25,
+          24,
+          21,
+          19,
+          20,
+          26
+        ],
+        "all": "135/180 · 75.0%"
+      },
+      {
+        "system": "+ Harness",
+        "cells": [
+          21,
+          15,
+          18,
+          15,
+          19,
+          17
+        ],
+        "all": "105/180 · 58.3%"
+      },
+      {
+        "system": "RegHarness",
+        "cells": [
+          27,
+          26,
+          26,
+          23,
+          27,
+          29
+        ],
+        "all": "158/180 · 87.8%",
+        "highlight": true
+      },
+      {
+        "system": "RegHarness, initial states 0–4",
+        "cells": [
+          43,
+          42,
+          44,
+          38,
+          45,
+          48
+        ],
+        "all": "260/300 · 86.7%",
+        "highlight": true
+      }
+    ]
+  },
+  "initial_states": {
+    "denominator": 60,
+    "values": [
+      {
+        "label": "State 0 · development",
+        "solved": 54
+      },
+      {
+        "label": "State 1 · test",
+        "solved": 53
+      },
+      {
+        "label": "State 2 · test",
+        "solved": 51
+      },
+      {
+        "label": "State 3 · test",
+        "solved": 53
+      },
+      {
+        "label": "State 4 · test",
+        "solved": 49
+      }
+    ],
+    "total": "260 of 300"
+  },
+  "molmospaces": {
+    "value": "72.0%",
+    "detail": "144 of 200 MolmoSpaces trials",
+    "facts": [
+      "Five repeats of 40 scenes, with 26 to 30 solved in every repeat.",
+      "The 40-entry skill library that RATs released for MolmoSpaces stays byte-identical."
+    ]
+  },
+  "real_robot": {
+    "setup": "A 7-DoF arm, a two-finger gripper and one fixed RGB-D camera. Three tasks, 15 trials each, for RATs and for RegHarness.",
+    "rows": [
+      {
+        "task": "Put a ketchup bottle in a basket",
+        "rats": "8/15",
+        "regharness": "12/15"
+      },
+      {
+        "task": "Put a cream-cheese package on a bowl",
+        "rats": "7/15",
+        "regharness": "9/15"
+      },
+      {
+        "task": "Swap a cube on a platform with the cube below it",
+        "rats": "6/15",
+        "regharness": "7/15"
+      },
+      {
+        "task": "All three tasks",
+        "rats": "21/45",
+        "regharness": "28/45",
+        "total": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "label": "Wrong bowl",
+      "audit": "Step audit · LIBERO-PRO",
+      "task": "Pick the akita black bowl on the cookie box and place it on the plate",
+      "verifier": "Verifier: succeeded",
+      "quote": "“the step acted on the wrong bowl”",
+      "decision": "Decision: replan"
+    },
+    {
+      "label": "Empty grasp",
+      "audit": "Holding check · LIBERO-PRO",
+      "task": "Pick the butter and place it in the basket",
+      "verifier": "Verifier: succeeded · gripper 0.012, then 0.54",
+      "quote": "An accepted grasp that held nothing is overturned before the step audit.",
+      "decision": "Decision: retry"
+    },
+    {
+      "label": "Wrong object",
+      "audit": "Final audit · LIBERO-PRO",
+      "task": "Pick the tomato sauce and place it in the basket",
+      "verifier": "Verifier: 8/8 steps succeeded",
+      "quote": "“The strongest measured discrepancy is object selection, not transport”",
+      "decision": "Next plan takes the right object"
+    },
+    {
+      "label": "Handle out of reach",
+      "audit": "Step audit · MolmoSpaces",
+      "task": "Open the table",
+      "verifier": "Verifier: try 1 failed",
+      "quote": "“grasp_site stayed 0.687 m and 0.558 m from the measured handle centre”",
+      "decision": "Decision: retry, with a correction"
+    }
+  ],
+  "walkthrough": {
+    "title_note": "Walk-through of Figure 2 · step 4 of “pick the tomato sauce and place it in the basket”",
+    "stages": [
+      "Reset + replay",
+      "Run the step",
+      "Verifier",
+      "Step audit",
+      "Controller"
+    ],
+    "frames": [
+      {
+        "stage": 0,
+        "cells": "ccctpppp",
+        "reading": "step 4 · try 1",
+        "note": "Reset the scene and replay committed steps 1 to 3."
+      },
+      {
+        "stage": 1,
+        "cells": "ccctpppp",
+        "reading": "step 4 · try 1",
+        "note": "Run the draft of step 4, once."
+      },
+      {
+        "stage": 2,
+        "cells": "ccctpppp",
+        "reading": "gripper 0.013",
+        "note": "The checks read the result. The gripper closed on nothing."
+      },
+      {
+        "stage": 3,
+        "cells": "ccctpppp",
+        "reading": "gripper 0.013",
+        "note": "The step audit reads the code, its output and the camera frames."
+      },
+      {
+        "stage": 4,
+        "cells": "cccrpppp",
+        "reading": "decision · retry",
+        "note": "Controller: retry. Nothing from this test is kept."
+      },
+      {
+        "stage": 0,
+        "cells": "ccctpppp",
+        "reading": "step 4 · try 2",
+        "note": "Reset again. Steps 1 to 3 are replayed from code."
+      },
+      {
+        "stage": 1,
+        "cells": "ccctpppp",
+        "reading": "step 4 · try 2",
+        "note": "Run the corrected draft."
+      },
+      {
+        "stage": 2,
+        "cells": "ccctpppp",
+        "reading": "gripper 0.429",
+        "note": "The verifier passes the step."
+      },
+      {
+        "stage": 3,
+        "cells": "ccctpppp",
+        "reading": "gripper 0.429",
+        "note": "The step audit proposes commit."
+      },
+      {
+        "stage": 4,
+        "cells": "ccccpppp",
+        "reading": "decision · commit",
+        "note": "Controller: commit. Step 4 now replays before every later test."
+      },
+      {
+        "stage": 4,
+        "cells": "cccctppp",
+        "reading": "step 5 · try 1",
+        "note": "On to step 5."
+      }
+    ],
+    "cell_legend": {
+      "c": "committed",
+      "t": "being tested",
+      "r": "retry",
+      "p": "pending"
+    }
+  },
+  "hero_trial": {
+    "task": "Pick the akita black bowl from table center and place it on the plate",
+    "suite": "LIBERO-PRO · Spatial",
+    "rats": {
+      "attempts": 6,
+      "solved": false,
+      "clip_shows": "attempt 6 of 6",
+      "caption": "attempt 6 of 6 · not solved"
+    },
+    "regharness": {
+      "plans": 1,
+      "solved": true,
+      "caption": "plan 1 · task check passes",
+      "ledger": [
+        "1c",
+        "2c",
+        "3c",
+        "4c",
+        "5r",
+        "5c",
+        "6c",
+        "7c"
+      ],
+      "ledger_note": "seven steps committed, one retry at step 5"
+    }
+  },
+  "gallery": [
+    {
+      "set": "libero",
+      "kind": "pair",
+      "tag": "LIBERO-PRO · Spatial · task perturbation",
+      "task": "Pick the akita black bowl not between the plate and the ramekin and place it on the plate",
+      "rats": {
+        "file": "gallery_spatial_st0_rats.mp4",
+        "caption": "RATs · not solved in 6 attempts"
+      },
+      "regharness": {
+        "file": "gallery_spatial_st0_regharness.mp4",
+        "caption": "RegHarness · solved on plan 1"
+      }
+    },
+    {
+      "set": "libero",
+      "kind": "pair",
+      "tag": "LIBERO-PRO · Object · position perturbation",
+      "task": "Pick the alphabet soup and place it in the basket",
+      "rats": {
+        "file": "gallery_object_os0_rats.mp4",
+        "caption": "RATs · not solved in 6 attempts"
+      },
+      "regharness": {
+        "file": "gallery_object_os0_regharness.mp4",
+        "caption": "RegHarness · solved on plan 1"
+      }
+    },
+    {
+      "set": "libero",
+      "kind": "pair",
+      "tag": "LIBERO-PRO · Goal · task perturbation",
+      "task": "Put the wine bottle in the bowl",
+      "rats": {
+        "file": "gallery_goal_gt2_rats.mp4",
+        "caption": "RATs · solved on attempt 4"
+      },
+      "regharness": {
+        "file": "gallery_goal_gt2_regharness.mp4",
+        "caption": "RegHarness · solved on plan 1"
+      }
+    },
+    {
+      "set": "real",
+      "kind": "single",
+      "tag": "Kinova Gen3 · real robot",
+      "task": "Put a ketchup bottle in a basket",
+      "file": "real_ketchup_basket_L1_x6.mp4",
+      "caption": "RegHarness · successful run · 6× speed"
+    },
+    {
+      "set": "real",
+      "kind": "single",
+      "tag": "Kinova Gen3 · real robot",
+      "task": "Put a cream-cheese package on a bowl",
+      "file": "real_creamcheese_bowl_L3_x6.mp4",
+      "caption": "RegHarness · successful run · 6× speed"
+    },
+    {
+      "set": "real",
+      "kind": "single",
+      "tag": "Kinova Gen3 · real robot",
+      "task": "Swap two cubes",
+      "file": "real_cube_swap_E3_x10.mp4",
+      "caption": "RegHarness · successful run · 10× speed"
+    }
+  ],
+  "bibtex": "@article{regharness2026,\n  title   = {RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills},\n  author  = {Liu, Shengming and Gao, Yunyi and Wang, Xinyi and Sun, Jianyong and Wang, Shuai and Deng, Yi and Li, Chenye and Zhou, Mingcai and Goh, Sim Kuan},\n  journal = {arXiv preprint arXiv:2611.33739},\n  year    = {2026}\n}"
+}
