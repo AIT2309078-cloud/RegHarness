@@ -1,3 +1,5 @@
+The RegHarness project page has moved to [https://regharness.github.io/](https://regharness.github.io/).
+
 # RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills
 
 Keep the steps that pass. Carry forward the skills that earn it.
