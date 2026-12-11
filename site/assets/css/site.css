@@ -222,7 +222,6 @@ tr.highlight > :last-child { border-radius: 0 14px 14px 0; }
 .real-clips { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: 16px; margin-top: 28px; }
 .real-clip { min-width: 0; }
 .real-clip video { aspect-ratio: 16/9; }
-.real-clip video.full-view { aspect-ratio: 1280 / 2276; }
 .real-caption { padding-inline: 6px; }
 .real-caption span { color: var(--muted); }
 pre { overflow-wrap: anywhere; }
@@ -254,4 +253,17 @@ pre { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
   .lift:hover { transform: none; }
   * { scroll-behavior: auto !important; }
+}
+
+.hero-reel { display: flex; justify-content: center; gap: 16px; width: 100%; margin-top: 24px; }
+.reel-panel { --clip-ratio: 1.5625; --clip-height: clamp(112px, 18vw, 204px); flex: none; width: calc(var(--clip-height) * var(--clip-ratio)); margin: 0; text-align: left; scroll-snap-align: start; }
+.reel-panel video { height: var(--clip-height); aspect-ratio: auto; }
+.reel-panel figcaption { padding: 8px 2px 0; font-size: 14px; line-height: 1.45; }
+.reel-panel figcaption > * { display: block; }
+.reel-panel small { color: var(--muted); }
+.compare-frame { position: relative; }
+.end-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 10px; background: var(--media-bg); color: var(--media-acc); font-size: 13px; }
+@media (max-width: 719px) {
+  .hero-reel { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .reel-panel { --clip-height: 156px; }
 }

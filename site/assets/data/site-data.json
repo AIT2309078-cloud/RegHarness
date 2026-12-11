@@ -464,29 +464,30 @@
     }
   },
   "hero_trial": {
-    "task": "Pick the akita black bowl from table center and place it on the plate",
-    "suite": "LIBERO-PRO · Spatial",
+    "task": "Pick the milk and place it in the basket",
+    "suite": "LIBERO-PRO · Object · position perturbation",
     "rats": {
       "attempts": 6,
       "solved": false,
       "clip_shows": "attempt 6 of 6",
-      "caption": "attempt 6 of 6 · not solved"
+      "caption": "attempt 6 of 6 · not solved",
+      "file": "compare_milk_rats.mp4"
     },
     "regharness": {
       "plans": 1,
       "solved": true,
       "caption": "plan 1 · task check passes",
       "ledger": [
+        "1r",
         "1c",
         "2c",
         "3c",
         "4c",
-        "5r",
         "5c",
         "6c",
         "7c"
       ],
-      "ledger_note": "seven steps committed, one retry at step 5"
+      "file": "compare_milk_regharness.mp4"
     }
   },
   "gallery": [
@@ -555,7 +556,65 @@
       "task": "Swap two cubes",
       "file": "real_cube_swap_E3_x10.mp4",
       "caption": "RegHarness · successful run · 10× speed"
+    },
+    {
+      "set": "libero",
+      "kind": "pair",
+      "tag": "LIBERO-PRO · Spatial",
+      "task": "Pick the akita black bowl from table center and place it on the plate",
+      "rats": {
+        "file": "hero_ss2_rats.mp4",
+        "caption": "RATs · not solved in 6 attempts"
+      },
+      "regharness": {
+        "file": "hero_ss2_regharness.mp4",
+        "caption": "RegHarness · solved on plan 1"
+      }
+    },
+    {
+      "set": "molmo",
+      "kind": "single",
+      "tag": "MolmoSpaces",
+      "task": "Close the dark wood dresser with drawers",
+      "file": "molmo_close_dresser.mp4",
+      "caption": "complete"
+    },
+    {
+      "set": "molmo",
+      "kind": "single",
+      "tag": "MolmoSpaces",
+      "task": "Pick up the smooth golden bell with knob",
+      "file": "molmo_pick_bell.mp4",
+      "caption": "complete"
+    },
+    {
+      "set": "molmo",
+      "kind": "single",
+      "tag": "MolmoSpaces",
+      "task": "Pick up the spanner and place it in or on the white bowl blue",
+      "file": "molmo_spanner_bowl.mp4",
+      "caption": "complete"
     }
   ],
-  "bibtex": "@article{regharness2026,\n  title   = {RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills},\n  author  = {Liu, Shengming and Gao, Yunyi and Wang, Xinyi and Sun, Jianyong and Wang, Shuai and Deng, Yi and Li, Chenye and Zhou, Mingcai and Goh, Sim Kuan},\n  journal = {arXiv preprint arXiv:2611.33739},\n  year    = {2026}\n}"
+  "bibtex": "@article{regharness2026,\n  title   = {RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills},\n  author  = {Liu, Shengming and Gao, Yunyi and Wang, Xinyi and Sun, Jianyong and Wang, Shuai and Deng, Yi and Li, Chenye and Zhou, Mingcai and Goh, Sim Kuan},\n  journal = {arXiv preprint arXiv:2611.33739},\n  year    = {2026}\n}",
+  "hero_reel": [
+    {
+      "label": "Kinova Gen3 · real robot",
+      "task": "Put a ketchup bottle in a basket",
+      "file": "real_ketchup_basket_fullview_sdr_x4.mp4",
+      "caption": "4×"
+    },
+    {
+      "label": "MolmoSpaces",
+      "task": "Pick up the spanner and place it in or on the white bowl blue",
+      "file": "molmo_spanner_bowl.mp4",
+      "caption": "complete"
+    },
+    {
+      "label": "LIBERO-PRO",
+      "task": "Pick the alphabet soup and place it in the basket",
+      "file": "gallery_object_os0_regharness.mp4",
+      "caption": "RegHarness · solved on plan 1"
+    }
+  ]
 }
